@@ -1,16 +1,20 @@
 # Rack browser benchmarks
 
+The primary benchmark is [js-framework-benchmark](upstream/README.md). Run `pnpm bench` for the upstream keyed suite or `pnpm bench:report` for the saved results.
+
+## Local microbenchmarks
+
 Build the native compiler, install Chromium through Playwright, and run the suite from the repository root.
 
 ```sh
 pnpm build:compiler
 pnpm exec playwright install chromium
-pnpm bench
+pnpm bench:local
 ```
 
-Use `pnpm bench --samples 25 --warmups 6 --out results.json` to control sample counts and save measurements, including individual samples and environment details. Pass `--headed` to run with a visible browser.
+Use `pnpm bench:local --samples 25 --warmups 6 --out results.json` to control sample counts and save measurements, including individual samples and environment details. Pass `--headed` to run with a visible browser.
 
-The runner builds seven independent production bundles. Rack, Rack without compiler optimization, React, and React Compiler share the same JSX fixture. React Compiler applies its Babel plugin to that fixture before JSX lowering. Solid uses a keyed store with its Vite JSX plugin. Svelte uses keyed each blocks with its Vite plugin. The native DOM adapter implements the equivalent interactions imperatively. All seven adapters use the same fixtures, event counts, and DOM verification checks.
+The runner builds seven independent production bundles. Rack, Rack without native state optimization, React, and React Compiler share the same JSX fixture. React Compiler applies its Babel plugin to that fixture before JSX lowering. Solid uses a keyed store with its Vite JSX plugin. Svelte uses keyed each blocks with its Vite plugin. The native DOM adapter implements the equivalent interactions imperatively. All seven adapters use the same fixtures, event counts, and DOM verification checks.
 
 | Workload | Operations per sample |
 | --- | --- |
@@ -24,7 +28,7 @@ Median and p95 times cover all operations in each sample. Update times include e
 
 The runner reports minified JavaScript sizes and gzip sizes. Chromium DevTools Protocol reports live JavaScript heap usage after garbage collection, before and after mounting 1,000 rows, and after unmounting. These figures include the fixture code and JavaScript representations reachable from the page. DOM node deltas are reported separately.
 
-## Recorded runs
+## Local microbenchmark runs
 
 These are local headless Chromium measurements on an arm64 Mac. The two table runs use different sample counts. The smaller run used 12 samples after four warmups. The 10,000-row run used three samples after one warmup, so its tail latency and speed ratios are exploratory. The state optimization switch leaves JSX lowering and keyed list specialization enabled in both Rack configurations.
 
@@ -43,8 +47,8 @@ The 10,000-row swap is an outlier. Rack produced 44 child-list mutation records 
 [1,000 rows](results.json) · [10,000 rows](large.json) · [Controlled input and 50 nested components](interaction.json) · [App Router](application.json)
 
 ```sh
-pnpm bench --out benchmarks/results.json
-pnpm bench --rows 10000 --samples 3 --warmups 1 --out benchmarks/large.json
+pnpm bench:local --out benchmarks/results.json
+pnpm bench:local --rows 10000 --samples 3 --warmups 1 --out benchmarks/large.json
 pnpm bench:interaction
 pnpm bench:app
 ```

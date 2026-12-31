@@ -76,4 +76,6 @@ pnpm build
 
 The application smoke test builds the example and launches its own temporary server. Run commands which build that example sequentially because they share its `.rack` directory. The intentional error page logs a server error during the smoke test.
 
-See [benchmark methodology and raw results](benchmarks/README.md) for repeatable performance checks across Rack, React, React Compiler, Solid, Svelte and native DOM.
+Run `pnpm bench` for the [upstream js-framework-benchmark](benchmarks/upstream/README.md) or `pnpm bench:report` to view the saved medians.
+
+See [local benchmark methodology and raw results](benchmarks/README.md) for repeatable performance checks across Rack, React, React Compiler, Solid, Svelte and native DOM.

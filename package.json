@@ -24,12 +24,14 @@
     "rack": "node framework/bin.mjs",
     "dev": "vite --config examples/playground/vite.config.ts",
     "build": "pnpm build:compiler && vite build --config examples/playground/vite.config.ts",
-    "bench": "node benchmarks/run.mjs",
-    "test": "tsx --test tests/*.test.ts compiler/*.test.ts",
+    "bench": "node benchmarks/upstream/run.mjs",
+    "test": "tsx --test tests/*.test.ts tests/*.test.mjs compiler/*.test.ts",
     "typecheck": "tsc --noEmit",
     "test:app": "node benchmarks/application.mjs",
     "bench:app": "node benchmarks/application.mjs --measure",
-    "bench:interaction": "node benchmarks/interaction.mjs"
+    "bench:interaction": "node benchmarks/interaction.mjs",
+    "bench:local": "node benchmarks/run.mjs",
+    "bench:report": "node benchmarks/upstream/report.mjs"
   },
   "dependencies": {
     "@babel/core": "^7.28.0",

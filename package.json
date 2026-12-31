@@ -1,0 +1,63 @@
+{
+  "name": "rack",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./runtime/index.ts",
+    "./internal": "./runtime/core.ts",
+    "./jsx-runtime": "./runtime/jsx.ts",
+    "./jsx-dev-runtime": "./runtime/jsx.ts",
+    "./dom": "./runtime/dom.ts",
+    "./dom/client": "./runtime/client.ts",
+    "./dom/server": "./runtime/server.ts",
+    "./vite": "./vite.ts",
+    "./compiler": "./compiler/index.ts",
+    "./navigation": "./framework/navigation.ts",
+    "./link": "./framework/link.tsx"
+  },
+  "bin": {
+    "rack": "./framework/bin.mjs"
+  },
+  "scripts": {
+    "build:compiler": "node compiler/build.mjs",
+    "rack": "node framework/bin.mjs",
+    "dev": "vite --config examples/playground/vite.config.ts",
+    "build": "pnpm build:compiler && vite build --config examples/playground/vite.config.ts",
+    "bench": "node benchmarks/run.mjs",
+    "test": "tsx --test tests/*.test.ts compiler/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "test:app": "node benchmarks/application.mjs",
+    "bench:app": "node benchmarks/application.mjs --measure",
+    "bench:interaction": "node benchmarks/interaction.mjs"
+  },
+  "dependencies": {
+    "@babel/core": "^7.28.0",
+    "@jridgewell/remapping": "^2.3.5",
+    "esbuild": "^0.27.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "vite": "^8.0.0"
+  },
+  "devDependencies": {
+    "@radix-ui/react-dialog": "^1.1.0",
+    "@radix-ui/react-slot": "^1.2.0",
+    "@sveltejs/vite-plugin-svelte": "^7.4.0",
+    "@tanstack/react-query": "^5.0.0",
+    "@types/babel__core": "^7.20.0",
+    "@types/jsdom": "^27.0.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "babel-plugin-react-compiler": "^1.0.0",
+    "jsdom": "^27.0.0",
+    "playwright": "^1.59.0",
+    "prettier": "^3.6.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "solid-js": "^1.9.21",
+    "svelte": "^5.64.0",
+    "vite-plugin-solid": "^2.11.17",
+    "zustand": "^5.0.0"
+  }
+}

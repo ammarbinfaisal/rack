@@ -1,0 +1,652 @@
+{
+  "environment": {
+    "browser": "Chromium 161.0.8219.4",
+    "platform": "darwin",
+    "arch": "arm64",
+    "logicalCpus": 8,
+    "node": "v24.18.0",
+    "headed": false
+  },
+  "samples": 3,
+  "rows": 10000,
+  "warmups": 1,
+  "targets": [
+    {
+      "name": "Rack",
+      "bundle": {
+        "jsBytes": 12789,
+        "gzipBytes": 5251
+      },
+      "timings": {
+        "mount": {
+          "operations": 1,
+          "sampleMs": [
+            23.699999999254942,
+            25,
+            31.5
+          ],
+          "mutations": {
+            "text": 0,
+            "attributes": 0,
+            "childList": 3
+          },
+          "medianMs": 25,
+          "p95Ms": 30.85
+        },
+        "counter": {
+          "operations": 500,
+          "sampleMs": [
+            1.300000000745058,
+            1,
+            0.9000000022351742
+          ],
+          "mutations": {
+            "text": 500,
+            "attributes": 0,
+            "childList": 0
+          },
+          "medianMs": 1,
+          "p95Ms": 1.2700000006705523
+        },
+        "patch": {
+          "operations": 20,
+          "sampleMs": [
+            92.09999999776483,
+            97,
+            119
+          ],
+          "mutations": {
+            "text": 20000,
+            "attributes": 0,
+            "childList": 0
+          },
+          "medianMs": 97,
+          "p95Ms": 116.8
+        },
+        "swap": {
+          "operations": 11,
+          "sampleMs": [
+            56.5,
+            81.5,
+            53.30000000074506
+          ],
+          "mutations": {
+            "text": 0,
+            "attributes": 0,
+            "childList": 44
+          },
+          "medianMs": 56.5,
+          "p95Ms": 79
+        },
+        "toggle": {
+          "operations": 11,
+          "sampleMs": [
+            125.30000000074506,
+            116.60000000149012,
+            114.69999999925494
+          ],
+          "mutations": {
+            "text": 0,
+            "attributes": 0,
+            "childList": 55000
+          },
+          "medianMs": 116.60000000149012,
+          "p95Ms": 124.43000000081956
+        }
+      },
+      "memory": {
+        "emptyHeapBytes": 1521172,
+        "mountedHeapBytes": 3144508,
+        "unmountedHeapBytes": 1523244,
+        "retainedHeapBytes": 1623336,
+        "mountedDOMNodes": 50011
+      }
+    },
+    {
+      "name": "Rack without state optimization",
+      "bundle": {
+        "jsBytes": 12706,
+        "gzipBytes": 5209
+      },
+      "timings": {
+        "mount": {
+          "operations": 1,
+          "sampleMs": [
+            25.799999997019768,
+            23.399999998509884,
+            23
+          ],
+          "mutations": {
+            "text": 0,
+            "attributes": 0,
+            "childList": 3
+          },
+          "medianMs": 23.399999998509884,
+          "p95Ms": 25.55999999716878
+        },
+        "counter": {
+          "operations": 500,
+          "sampleMs": [
+            1.3999999985098839,
+            1.199999999254942,
+            1
+          ],
+          "mutations": {
+            "text": 500,
+            "attributes": 0,
+            "childList": 0
+          },
+          "medianMs": 1.199999999254942,
+          "p95Ms": 1.3799999985843896
+        },
+        "patch": {
+          "operations": 20,
+          "sampleMs": [
+            104,
+            101.69999999925494,
+            99.30000000074506
+          ],
+          "mutations": {
+            "text": 20000,
+            "attributes": 0,
+            "childList": 0
+          },
+          "medianMs": 101.69999999925494,
+          "p95Ms": 103.76999999992549
+        },
+        "swap": {
+          "operations": 11,
+          "sampleMs": [
+            59.30000000074506,
+            72.40000000223517,
+            48.600000001490116
+          ],
+          "mutations": {
+            "text": 0,
+            "attributes": 0,
+            "childList": 44
+          },
+          "medianMs": 59.30000000074506,
+          "p95Ms": 71.09000000208616
+        },
+        "toggle": {
+          "operations": 11,
+          "sampleMs": [
+            104.59999999776483,
+            108.40000000223517,
+            102.10000000149012
+          ],
+          "mutations": {
+            "text": 0,
+            "attributes": 0,
+            "childList": 55000
+          },
+          "medianMs": 104.59999999776483,
+          "p95Ms": 108.02000000178813
+        }
+      },
+      "memory": {
+        "emptyHeapBytes": 1522744,
+        "mountedHeapBytes": 3146004,
+        "unmountedHeapBytes": 1524472,
+        "retainedHeapBytes": 1623260,
+        "mountedDOMNodes": 50011
+      }
+    },
+    {
+      "name": "React",
+      "bundle": {
+        "jsBytes": 220868,
+        "gzipBytes": 68632
+      },
+      "timings": {
+        "mount": {
+          "operations": 1,
+          "sampleMs": [
+            25.199999999254942,
+            22.100000001490116,
+            24.800000000745058
+          ],
+          "mutations": {
+            "text": 0,
+            "attributes": 0,
+            "childList": 1
+          },
+          "medianMs": 24.800000000745058,
+          "p95Ms": 25.159999999403954
+        },
+        "counter": {
+          "operations": 500,
+          "sampleMs": [
+            4.800000000745058,
+            4.300000000745058,
+            3.300000000745058
+          ],
+          "mutations": {
+            "text": 500,
+            "attributes": 0,
+            "childList": 0
+          },
+          "medianMs": 4.300000000745058,
+          "p95Ms": 4.750000000745058
+        },
+        "patch": {
+          "operations": 20,
+          "sampleMs": [
+            199.80000000074506,
+            148.79999999701977,
+            143.89999999850988
+          ],
+          "mutations": {
+            "text": 20000,
+            "attributes": 0,
+            "childList": 0
+          },
+          "medianMs": 148.79999999701977,
+          "p95Ms": 194.70000000037254
+        },
+        "swap": {
+          "operations": 11,
+          "sampleMs": [
+            4576.199999999255,
+            3891.199999999255,
+            2801.599999997765
+          ],
+          "mutations": {
+            "text": 0,
+            "attributes": 0,
+            "childList": 219934
+          },
+          "medianMs": 3891.199999999255,
+          "p95Ms": 4507.699999999255
+        },
+        "toggle": {
+          "operations": 11,
+          "sampleMs": [
+            488.3999999985099,
+            445.6000000014901,
+            456.3999999985099
+          ],
+          "mutations": {
+            "text": 0,
+            "attributes": 0,
+            "childList": 55000
+          },
+          "medianMs": 456.3999999985099,
+          "p95Ms": 485.1999999985099
+        }
+      },
+      "memory": {
+        "emptyHeapBytes": 2376644,
+        "mountedHeapBytes": 9041964,
+        "unmountedHeapBytes": 2383536,
+        "retainedHeapBytes": 6665320,
+        "mountedDOMNodes": 50009
+      }
+    },
+    {
+      "name": "React Compiler",
+      "bundle": {
+        "jsBytes": 221480,
+        "gzipBytes": 68943
+      },
+      "timings": {
+        "mount": {
+          "operations": 1,
+          "sampleMs": [
+            28,
+            23.899999998509884,
+            25.700000002980232
+          ],
+          "mutations": {
+            "text": 0,
+            "attributes": 0,
+            "childList": 1
+          },
+          "medianMs": 25.700000002980232,
+          "p95Ms": 27.770000000298023
+        },
+        "counter": {
+          "operations": 500,
+          "sampleMs": [
+            8.599999997764826,
+            4.399999998509884,
+            3.199999999254942
+          ],
+          "mutations": {
+            "text": 500,
+            "attributes": 0,
+            "childList": 0
+          },
+          "medianMs": 4.399999998509884,
+          "p95Ms": 8.179999997839332
+        },
+        "patch": {
+          "operations": 20,
+          "sampleMs": [
+            187.89999999850988,
+            203.5,
+            191.5
+          ],
+          "mutations": {
+            "text": 20000,
+            "attributes": 0,
+            "childList": 0
+          },
+          "medianMs": 191.5,
+          "p95Ms": 202.3
+        },
+        "swap": {
+          "operations": 11,
+          "sampleMs": [
+            3932.39999999851,
+            3758.10000000149,
+            4605.400000002235
+          ],
+          "mutations": {
+            "text": 0,
+            "attributes": 0,
+            "childList": 219934
+          },
+          "medianMs": 3932.39999999851,
+          "p95Ms": 4538.100000001863
+        },
+        "toggle": {
+          "operations": 11,
+          "sampleMs": [
+            405.6000000014901,
+            422.1000000014901,
+            498.8999999985099
+          ],
+          "mutations": {
+            "text": 0,
+            "attributes": 0,
+            "childList": 55000
+          },
+          "medianMs": 422.1000000014901,
+          "p95Ms": 491.2199999988079
+        }
+      },
+      "memory": {
+        "emptyHeapBytes": 2396948,
+        "mountedHeapBytes": 9063252,
+        "unmountedHeapBytes": 2402912,
+        "retainedHeapBytes": 6666304,
+        "mountedDOMNodes": 50009
+      }
+    },
+    {
+      "name": "Solid",
+      "bundle": {
+        "jsBytes": 20503,
+        "gzipBytes": 7938
+      },
+      "timings": {
+        "mount": {
+          "operations": 1,
+          "sampleMs": [
+            62.400000002235174,
+            51.30000000074506,
+            55.30000000074506
+          ],
+          "mutations": {
+            "text": 0,
+            "attributes": 0,
+            "childList": 1
+          },
+          "medianMs": 55.30000000074506,
+          "p95Ms": 61.690000002086165
+        },
+        "counter": {
+          "operations": 500,
+          "sampleMs": [
+            2,
+            1.300000000745058,
+            1.199999999254942
+          ],
+          "mutations": {
+            "text": 500,
+            "attributes": 0,
+            "childList": 0
+          },
+          "medianMs": 1.300000000745058,
+          "p95Ms": 1.930000000074506
+        },
+        "patch": {
+          "operations": 20,
+          "sampleMs": [
+            345.19999999925494,
+            408.9000000022352,
+            325.3999999985099
+          ],
+          "mutations": {
+            "text": 20000,
+            "attributes": 0,
+            "childList": 0
+          },
+          "medianMs": 345.19999999925494,
+          "p95Ms": 402.53000000193714
+        },
+        "swap": {
+          "operations": 11,
+          "sampleMs": [
+            262.30000000074506,
+            212.30000000074506,
+            286.30000000074506
+          ],
+          "mutations": {
+            "text": 0,
+            "attributes": 0,
+            "childList": 44
+          },
+          "medianMs": 262.30000000074506,
+          "p95Ms": 283.9000000007451
+        },
+        "toggle": {
+          "operations": 11,
+          "sampleMs": [
+            125.69999999925494,
+            189.89999999850988,
+            124.29999999701977
+          ],
+          "mutations": {
+            "text": 0,
+            "attributes": 0,
+            "childList": 55000
+          },
+          "medianMs": 125.69999999925494,
+          "p95Ms": 183.4799999985844
+        }
+      },
+      "memory": {
+        "emptyHeapBytes": 1588072,
+        "mountedHeapBytes": 20707816,
+        "unmountedHeapBytes": 1614840,
+        "retainedHeapBytes": 19119744,
+        "mountedDOMNodes": 50009
+      }
+    },
+    {
+      "name": "Svelte",
+      "bundle": {
+        "jsBytes": 41225,
+        "gzipBytes": 16198
+      },
+      "timings": {
+        "mount": {
+          "operations": 1,
+          "sampleMs": [
+            28.900000002235174,
+            25.5,
+            23.699999999254942
+          ],
+          "mutations": {
+            "text": 0,
+            "attributes": 0,
+            "childList": 2
+          },
+          "medianMs": 25.5,
+          "p95Ms": 28.560000002011655
+        },
+        "counter": {
+          "operations": 500,
+          "sampleMs": [
+            2.100000001490116,
+            1.6000000014901161,
+            1.4000000022351742
+          ],
+          "mutations": {
+            "text": 500,
+            "attributes": 0,
+            "childList": 0
+          },
+          "medianMs": 1.6000000014901161,
+          "p95Ms": 2.0500000014901163
+        },
+        "patch": {
+          "operations": 20,
+          "sampleMs": [
+            103.89999999850988,
+            104,
+            161.10000000149012
+          ],
+          "mutations": {
+            "text": 20000,
+            "attributes": 0,
+            "childList": 0
+          },
+          "medianMs": 104,
+          "p95Ms": 155.3900000013411
+        },
+        "swap": {
+          "operations": 11,
+          "sampleMs": [
+            39.900000002235174,
+            80.29999999701977,
+            45.600000001490116
+          ],
+          "mutations": {
+            "text": 0,
+            "attributes": 0,
+            "childList": 44
+          },
+          "medianMs": 45.600000001490116,
+          "p95Ms": 76.8299999974668
+        },
+        "toggle": {
+          "operations": 11,
+          "sampleMs": [
+            113,
+            129.60000000149012,
+            130.29999999701977
+          ],
+          "mutations": {
+            "text": 0,
+            "attributes": 0,
+            "childList": 55000
+          },
+          "medianMs": 129.60000000149012,
+          "p95Ms": 130.2299999974668
+        }
+      },
+      "memory": {
+        "emptyHeapBytes": 1885828,
+        "mountedHeapBytes": 11344284,
+        "unmountedHeapBytes": 1892960,
+        "retainedHeapBytes": 9458456,
+        "mountedDOMNodes": 50014
+      }
+    },
+    {
+      "name": "Native DOM",
+      "bundle": {
+        "jsBytes": 3715,
+        "gzipBytes": 1672
+      },
+      "timings": {
+        "mount": {
+          "operations": 1,
+          "sampleMs": [
+            25.5,
+            24,
+            20.900000002235174
+          ],
+          "mutations": {
+            "text": 0,
+            "attributes": 0,
+            "childList": 1
+          },
+          "medianMs": 24,
+          "p95Ms": 25.35
+        },
+        "counter": {
+          "operations": 500,
+          "sampleMs": [
+            0.5999999977648258,
+            0.5,
+            0.5999999977648258
+          ],
+          "mutations": {
+            "text": 500,
+            "attributes": 0,
+            "childList": 0
+          },
+          "medianMs": 0.5999999977648258,
+          "p95Ms": 0.5999999977648258
+        },
+        "patch": {
+          "operations": 20,
+          "sampleMs": [
+            7.699999999254942,
+            11.199999999254942,
+            22.800000000745058
+          ],
+          "mutations": {
+            "text": 20000,
+            "attributes": 0,
+            "childList": 0
+          },
+          "medianMs": 11.199999999254942,
+          "p95Ms": 21.640000000596046
+        },
+        "swap": {
+          "operations": 11,
+          "sampleMs": [
+            1.300000000745058,
+            1.0999999977648258,
+            2.7000000029802322
+          ],
+          "mutations": {
+            "text": 0,
+            "attributes": 0,
+            "childList": 44
+          },
+          "medianMs": 1.300000000745058,
+          "p95Ms": 2.5600000027567145
+        },
+        "toggle": {
+          "operations": 11,
+          "sampleMs": [
+            55.5,
+            49.899999998509884,
+            51.69999999925494
+          ],
+          "mutations": {
+            "text": 0,
+            "attributes": 0,
+            "childList": 30005
+          },
+          "medianMs": 51.69999999925494,
+          "p95Ms": 55.1199999999255
+        }
+      },
+      "memory": {
+        "emptyHeapBytes": 1388272,
+        "mountedHeapBytes": 2026220,
+        "unmountedHeapBytes": 1388548,
+        "retainedHeapBytes": 637948,
+        "mountedDOMNodes": 50009
+      }
+    }
+  ]
+}

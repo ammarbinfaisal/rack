@@ -1,0 +1,10 @@
+node_modules
+target
+*.node
+dist
+.rack
+.vite
+.DS_Store
+*.log
+
+/.js-framework-benchmark/
